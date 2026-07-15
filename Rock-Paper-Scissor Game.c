@@ -3,31 +3,31 @@
 #include <stdlib.h>
 #include <time.h>
 
-typedef enum 
+typedef enum
 {
     Rock = 1,
     Paper = 2,
     Scissor = 3
 
-}enChoice;
+} enChoice;
 
-typedef enum 
+typedef enum
 {
     User,
     Computer,
     Draw
 
-}enWinner;
+} enWinner;
 
-typedef struct 
+typedef struct
 {
-     enChoice UserChoice;
-     enChoice ComputerChoice;
-     enWinner RoundWinner;
+    enChoice UserChoice;
+    enChoice ComputerChoice;
+    enWinner RoundWinner;
 
-}stRoundResult;
+} stRoundResult;
 
-typedef struct 
+typedef struct
 {
     size_t Rounds;
     size_t UserWinTimes;
@@ -35,7 +35,7 @@ typedef struct
     size_t DrawTimes;
     enWinner GameWinner;
 
-}stGameresult;
+} stGameresult;
 
 int GetRandomNumber(short from, short to)
 {
@@ -161,8 +161,6 @@ void ColorSystem(enWinner winner)
         system("color 6F");
         break;
     }
-
-    
 }
 
 void PrintRoundResult(int RoundNum, const stRoundResult *Round)
@@ -196,8 +194,8 @@ void PrintGameResult(const stGameresult *GameResult)
 void StartGame(size_t Rounds)
 {
 
-     stRoundResult Roundinfo;
-     stGameresult Gameinfo = {Rounds, 0, 0, 0, Draw};
+    stRoundResult Roundinfo;
+    stGameresult Gameinfo = {Rounds, 0, 0, 0, Draw};
 
     for (size_t i = 1; i <= Rounds; i++)
     {
@@ -235,7 +233,13 @@ int main()
         StartGame(Rounds);
 
         printf("\n\nDo you want to play again (Y/N): ");
-        scanf(" %c", &Answer);
+        while (scanf(" %c", &Answer) != 1)
+        {
+            while (getchar() != '\n')
+                ;
+
+            printf("Invalid input, enter (Y/N): ");
+        }
 
     } while (Answer == 'Y' || Answer == 'y');
 
